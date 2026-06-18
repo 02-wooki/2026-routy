@@ -10,6 +10,7 @@ const IconInput = ({
   onChange,
   className = '',
   iconSize = 20,
+  isLiquidGlass = true,
   ...props
 }) => {
   const theme = colorThemeMap[colorTheme] || colorThemeMap.p;
@@ -18,7 +19,7 @@ const IconInput = ({
     <div className={`relative group w-full ${className}`}>
       {Icon && (
         <Icon
-          className={`absolute left-4 top-1/2 -translate-y-1/2 text-m400 group-focus-within:${theme.text} transition-colors pointer-events-none`}
+          className={`z-10 absolute left-4 top-1/2 -translate-y-1/2 text-m400 transition-colors pointer-events-none`}
           size={iconSize}
         />
       )}
@@ -29,6 +30,7 @@ const IconInput = ({
         onChange={onChange}
         colorTheme={colorTheme}
         hasIcon={!!Icon}
+        isLiquidGlass={isLiquidGlass}
         {...props}
       />
     </div>

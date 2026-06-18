@@ -8,7 +8,7 @@ const FeedPage = ({ onAddRoute, onViewRoute }) => {
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex justify-between items-center">
         <h1 className="text-2xl font-black text-gray-900 tracking-tighter italic">Routy</h1>
         <div className="flex items-center gap-4">
-          <button 
+          <button
             onClick={onAddRoute}
             className="p-2 bg-blue-600 text-white rounded-full shadow-lg shadow-blue-200 hover:scale-110 transition-transform"
           >
@@ -41,13 +41,13 @@ const FeedPage = ({ onAddRoute, onViewRoute }) => {
             </div>
 
             {/* 이미지 영역 */}
-            <div 
+            <div
               onClick={() => onViewRoute(route.id)}
               className="aspect-[4/5] relative bg-gray-100 group cursor-pointer overflow-hidden"
             >
-              <img 
-                src={route.points[0].photoUrl} 
-                alt={route.title} 
+              <img
+                src={route.points[0].photoUrl}
+                alt={route.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               {/* 이미지 위 오버레이 (간단한 지도 정보) */}
@@ -72,7 +72,7 @@ const FeedPage = ({ onAddRoute, onViewRoute }) => {
                   <Share2 size={24} />
                 </button>
               </div>
-              <button 
+              <button
                 onClick={() => onViewRoute(route.id)}
                 className="flex items-center gap-1.5 text-blue-600 font-black text-xs uppercase tracking-tighter px-3 py-1 bg-blue-50 rounded-full hover:bg-blue-100 transition-colors"
               >

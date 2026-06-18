@@ -17,17 +17,15 @@
   --color-p950: #43001d;
 
   /* Secondary (Blue) */
-  --color-s50: #d9e2ff;
-  --color-s100: #b3c6ff;
-  --color-s200: #8ca9ff;
-  --color-s300: #668cff;
-  --color-s400: #4070ff;
-  --color-s500: #1a53ff;
-  --color-s600: #003aea;
-  --color-s700: #002fbb;
-  --color-s800: #00238c;
-  --color-s900: #00175e;
-  --color-s950: #000c2f;
+  --color-s100: #FBFFF9;
+  --color-s200: #EEFFE9;
+  --color-s300: #E7FFE3;
+  --color-s400: #C0FFBD;
+  --color-s500: #91FF95;
+  --color-s600: #2D7B37;
+  --color-s700: #226230;
+  --color-s800: #194C28;
+  --color-s900: #144126;
 
   /* Monochrome */
   --color-m50: #e4e3e3;

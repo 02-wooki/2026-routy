@@ -2,8 +2,8 @@ import { colorThemeMap } from '../utils/theme';
 
 const Button = ({
   children,
-  variant = 'primary', // 'primary' | 'secondary' | 'light' | 'ghost' | 'text' | 'danger'
-  colorTheme = 'p', // 'p' | 's' | 'm'
+  variant = 'secondary', // 'primary' | 'secondary' | 'light' | 'ghost' | 'text' | 'danger'
+  colorTheme, // 'p' | 's' | 'm'
   size = 'md', // 'sm' | 'md' | 'lg'
   icon: Icon = null,
   iconPosition = 'left', // 'left' | 'right'
@@ -16,13 +16,14 @@ const Button = ({
   className = '',
   disabled = false,
   type = 'button',
+  isLiquidGlass = true,
   onClick,
   ...props
 }) => {
   const theme = colorThemeMap[colorTheme] || colorThemeMap.s;
 
   // 1. Base structure classes
-  let baseClasses = 'inline-flex items-center justify-center font-bold transition-all active:scale-95 duration-200 select-none';
+  let baseClasses = `${isLiquidGlass && 'liquid-glass'} inline-flex items-center justify-center font-bold transition-all active:scale-95 duration-200 select-none`;
 
   // 2. Size classes
   let sizeClasses = '';
@@ -51,7 +52,7 @@ const Button = ({
       variantClasses = `${customBg || theme.bg} ${customText || 'text-white'} ${customHoverBg || theme.hoverBg} ${customActiveBg || theme.activeBg} shadow-2xl ${customShadow || theme.shadow}`;
       break;
     case 'secondary':
-      variantClasses = `${customBg || 'bg-white'} ${customText || 'text-m900'} ${customBorder || 'border border-m100'} ${customHoverBg || 'hover:bg-m50'} ${customActiveBg || 'active:bg-m100'} shadow-sm`;
+      variantClasses = `${customBg || theme.bg} ${customText || 'text-m700'} ${customHoverBg || theme.hoverBg} ${customActiveBg || theme.activeBg} shadow-sm`;
       break;
     case 'light':
       variantClasses = `${customBg || theme.lightBg} ${customText || theme.lightText} ${customHoverBg || theme.lightHoverBg} ${customActiveBg || 'active:scale-95'}`;

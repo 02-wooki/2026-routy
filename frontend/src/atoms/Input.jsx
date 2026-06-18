@@ -3,9 +3,9 @@ import { colorThemeMap } from '../utils/theme';
 const Input = ({
   colorTheme, // 'p' | 's' | 'm'
   hasIcon = false, // adjusts left padding to accommodate icons
-  customBg = 'bg-gray-100',
-  customBorder = 'border-2 border-transparent',
-  customFocusBg = 'focus:bg-white',
+  customBg = 'bg-white/20',
+  customBorder,
+  customFocusBg = 'focus:bg-white/50',
   customFocusBorder = '',
   customFocusRing = 'focus:ring-4',
   customFocusRingColor = '',
@@ -14,17 +14,18 @@ const Input = ({
   placeholder,
   value,
   onChange,
+  isLiquidGlass = true,
   ...props
 }) => {
   const theme = colorThemeMap[colorTheme] || colorThemeMap.p;
 
-  const baseClasses = 'w-full rounded-2xl py-3 pr-4 text-sm font-bold transition-all placeholder:text-m300 outline-none';
+  const baseClasses = 'w-full rounded-2xl py-3 pr-4 text-sm font-bold transition-all placeholder:text-m300 outline-none ';
   const paddingLeftClass = hasIcon ? 'pl-12' : 'pl-6';
 
   const defaultFocusBorder = customFocusBorder || theme.focusBorder;
   const defaultFocusRingColor = customFocusRingColor || theme.ring;
 
-  const styleClasses = `${customBg} ${customBorder} ${customFocusBg} ${defaultFocusBorder} ${customFocusRing} ${defaultFocusRingColor}`;
+  const styleClasses = `${customBg} ${customBorder} ${customFocusBg} ${defaultFocusBorder} ${customFocusRing} ${defaultFocusRingColor} ${isLiquidGlass && 'liquid-glass'}`;
 
   return (
     <input
