@@ -30,8 +30,9 @@ const LoginPage = () => {
         email: username,
         password: password,
       });
-      if (res.data.success) {
+      if (res.status === 200) {
         console.log(res.data);
+        navigate('/');
       }
     } catch (error) {
       console.error('Login failed:', error);
