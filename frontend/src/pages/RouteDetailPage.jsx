@@ -1,7 +1,6 @@
 import { ChevronLeft, Share2, MapPin, Heart, MessageCircle } from 'lucide-react';
 import { MOCK_ROUTES } from '../api/mockData';
 import RouteMap from '../components/map/RouteMap';
-import { useSocialStore } from '../store/useSocialStore';
 
 const RouteDetailPage = ({ routeId, onBack }) => {
   const route = MOCK_ROUTES.find(r => r.id === routeId) || MOCK_ROUTES[0];
@@ -12,7 +11,7 @@ const RouteDetailPage = ({ routeId, onBack }) => {
     <div className="flex flex-col min-h-screen bg-white pb-20">
       {/* 상단 헤더 */}
       <header className="flex items-center justify-between px-6 py-4 sticky top-0 bg-white/80 backdrop-blur-md z-40">
-        <button 
+        <button
           onClick={onBack}
           className="p-2 -ml-2 hover:bg-gray-100 rounded-full transition-colors"
         >
@@ -36,9 +35,9 @@ const RouteDetailPage = ({ routeId, onBack }) => {
         <section className="flex items-center justify-between px-6">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 bg-gray-200 rounded-full overflow-hidden border-2 border-white shadow-sm">
-              <img 
-                src={route.userImage} 
-                alt={route.userName} 
+              <img
+                src={route.userImage}
+                alt={route.userName}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -47,13 +46,12 @@ const RouteDetailPage = ({ routeId, onBack }) => {
               <p className="text-[11px] text-gray-400 font-medium">팔로워 1.4K · 루트 24</p>
             </div>
           </div>
-          <button 
+          <button
             onClick={() => toggleFollow(route.userId)}
-            className={`px-6 py-2 rounded-2xl text-sm font-bold transition-all active:scale-95 ${
-              isFollowing 
-                ? 'bg-gray-100 text-gray-900' 
+            className={`px-6 py-2 rounded-2xl text-sm font-bold transition-all active:scale-95 ${isFollowing
+                ? 'bg-gray-100 text-gray-900'
                 : 'bg-blue-600 text-white shadow-lg shadow-blue-200'
-            }`}
+              }`}
           >
             {isFollowing ? 'Following' : 'Follow'}
           </button>
@@ -76,9 +74,9 @@ const RouteDetailPage = ({ routeId, onBack }) => {
 
                 {/* 이미지 */}
                 <div className="w-full aspect-[4/5] rounded-[40px] overflow-hidden shadow-xl shadow-gray-200/50">
-                  <img 
-                    src={point.photoUrl} 
-                    alt={point.description} 
+                  <img
+                    src={point.photoUrl}
+                    alt={point.description}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -92,7 +90,7 @@ const RouteDetailPage = ({ routeId, onBack }) => {
                     근데 저희 같은 일본인들은 니네처럼 대충 침흘리면서 쳐다만 보지 않는다. 칸코쿠진들밖에 안가는 개범티 스팟 말고 나만 아는 찐 사진 스팟 알려줌.
                   </p>
                   <div className="flex items-center gap-4 pt-2">
-                     <button className="flex items-center gap-1.5 text-gray-400 hover:text-blue-600 transition-colors">
+                    <button className="flex items-center gap-1.5 text-gray-400 hover:text-blue-600 transition-colors">
                       <Heart size={20} />
                       <span className="text-xs font-bold">1.2k</span>
                     </button>
