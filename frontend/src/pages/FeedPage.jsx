@@ -1,4 +1,3 @@
-import { MOCK_ROUTES } from '../api/mockData';
 import { Heart, MessageCircle, Share2, MoreHorizontal, MapPin, Plus } from 'lucide-react';
 
 const FeedPage = ({ onAddRoute, onViewRoute }) => {

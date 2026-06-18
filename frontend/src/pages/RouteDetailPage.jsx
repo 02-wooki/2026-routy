@@ -1,5 +1,4 @@
 import { ChevronLeft, Share2, MapPin, Heart, MessageCircle } from 'lucide-react';
-import { MOCK_ROUTES } from '../api/mockData';
 import RouteMap from '../components/map/RouteMap';
 
 const RouteDetailPage = ({ routeId, onBack }) => {
@@ -49,8 +48,8 @@ const RouteDetailPage = ({ routeId, onBack }) => {
           <button
             onClick={() => toggleFollow(route.userId)}
             className={`px-6 py-2 rounded-2xl text-sm font-bold transition-all active:scale-95 ${isFollowing
-                ? 'bg-gray-100 text-gray-900'
-                : 'bg-blue-600 text-white shadow-lg shadow-blue-200'
+              ? 'bg-gray-100 text-gray-900'
+              : 'bg-blue-600 text-white shadow-lg shadow-blue-200'
               }`}
           >
             {isFollowing ? 'Following' : 'Follow'}

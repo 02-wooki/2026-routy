@@ -35,7 +35,7 @@ app.use('/api/explore', exploreRouter);
 
 // ─── 헬스체크 ─────────────────────────────────────────────────────────────────
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'routy-api', timestamp: new Date().toISOString() });
 });
 
 // ─── 404 핸들러 ────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 
 // ─── MongoDB 연결 설정 ────────────────────────────────────────────────────────
 export const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/routy';
+  const uri = process.env.MONGODB_URI;
   try {
     const conn = await mongoose.connect(uri);
     console.log(`🍃 Connected to MongoDB: ${conn.connection.host}`);
