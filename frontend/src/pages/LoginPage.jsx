@@ -5,12 +5,15 @@ import bgScreen from '@/assets/images/BG-Screen.png';
 import bgMobile from '@/assets/images/BG-Mobile.png';
 import '@/LiquidGlass.css';
 import { IconInput } from '@/molecules';
-import { Button } from '@/atoms';
+import { Button, TextLink } from '@/atoms';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [backgroundImage, setBackgroundImage] = useState(bgScreen);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleResize = () => {
@@ -19,6 +22,22 @@ const LoginPage = () => {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const loginHandler = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post(`${import.meta.env.VITE_BASE_API}/auth/login`, {
+        email: username,
+        password: password,
+      });
+      if (res.status === 200) {
+        console.log(res.data);
+        navigate('/');
+      }
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
+  }
 
   return (
     <>
@@ -85,6 +104,7 @@ const LoginPage = () => {
                     <Button
                       type="submit"
                       size='full'
+                      onClick={(e) => { loginHandler(e) }}
                     >
                       로그인
                     </Button>
@@ -94,7 +114,13 @@ const LoginPage = () => {
             </div>
 
             <div>
-              <div className="text-center mt-12">
+              <div className="text-center mt-12 flex flex-col gap-3 items-center">
+                <TextLink
+                  onClick={() => navigate('/register')}
+                  className="text-gray-400 text-sm font-bold hover:text-blue-600 transition-colors underline underline-offset-4"
+                >
+                  계정이 없으신가요? 회원가입
+                </TextLink>
                 <button
                   // onClick={handlePasswordReset}
                   className="text-gray-400 text-sm font-bold hover:text-blue-600 transition-colors underline underline-offset-4">
@@ -103,8 +129,8 @@ const LoginPage = () => {
               </div>
             </div>
           </div>
-        </div >
-      </div >
+        </div>
+      </div>
     </>
   );
 };
