@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { User, Route, Draft, RouteLike, RouteScrap } from '../db/database.js';
+import { upload } from '../middleware/imageUpload.js';
 import { authenticate } from '../middleware/auth.js';
 
 const router = Router();
@@ -64,6 +65,18 @@ router.post('/draft', authenticate, async (req, res) => {
       error: { code: 'INTERNAL_SERVER_ERROR', message: '드래프트 생성 중 오류가 발생했습니다.' },
     });
   }
+});
+
+// ─── POST /api/route/upload (S3 이미지 업로드) ──────────────────────────────────
+router.post('/upload', authenticate, upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      error: { code: 'UPLOAD_FAILED', message: '업로드할 이미지가 없습니다.' },
+    });
+  }
+  return res.json({
+    photoUrl: req.file.location, // S3 업로드 완료 후 이미지 S3 URL 반환
+  });
 });
 
 // ─── GET /api/route/user/:userId ──────────────────────────────────────────────

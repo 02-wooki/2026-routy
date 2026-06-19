@@ -1,7 +1,8 @@
 // src/routes/user.js
 import { Router } from 'express';
-import { User, Follow, Route, UserBadge } from '../db/database.js';
+import { User, Follow, Route, RouteLike, UserBadge } from '../db/database.js';
 import { authenticate } from '../middleware/auth.js';
+import { uploadProfileImage } from '../middleware/imageUpload.js';
 
 const router = Router();
 
@@ -66,6 +67,74 @@ router.patch('/me', authenticate, async (req, res) => {
     console.error(err);
     return res.status(500).json({
       error: { code: 'INTERNAL_SERVER_ERROR', message: '프로필 수정 중 오류가 발생했습니다.' },
+    });
+  }
+});
+
+// ─── GET /api/user/likes ───────────────────────────────────────────────────
+router.get('/likes', authenticate, async (req, res) => {
+  const { page = '1' } = req.query;
+  const pageNum = parseInt(page) || 1;
+  const limit = 10;
+  const offset = (pageNum - 1) * limit;
+
+  try {
+    // 1. 현재 유저가 좋아요한 RouteLike 목록 조회 (최신순)
+    const likes = await RouteLike.find({ user_id: req.user.id })
+      .sort({ created_at: -1 })
+      .skip(offset)
+      .limit(limit);
+
+    const routeIds = likes.map((l) => l.route_id);
+
+    // 2. 해당 route_id들의 실제 Route 데이터 조회
+    const routes = await Route.find({ _id: { $in: routeIds } }).populate('author_id');
+
+    // 3. 좋아요 시각 순서를 유지하기 위해 routeIds 순서대로 재정렬
+    const routeMap = new Map(routes.map((r) => [r._id, r]));
+    const orderedRoutes = routeIds
+      .map((id) => routeMap.get(id))
+      .filter(Boolean); // 삭제된 route는 제외
+
+    const totalCount = await RouteLike.countDocuments({ user_id: req.user.id });
+
+    return res.json({
+      results: orderedRoutes.map((r) => ({
+        id: r._id,
+        title: r.title,
+        thumbnailUrl: r.items.length > 0 ? r.items[0].photo_url : '',
+        author: r.author_id?.nickname || '',
+        authorId: r.author_id?._id || '',
+        authorImage: r.author_id?.profile_image || null,
+        isVerified: r.is_verified === 1,
+        likeCount: r.like_count,
+        tags: r.tags || [],
+        isLiked: true, // 보관함은 전부 좋아요한 것이므로 항상 true
+      })),
+      totalCount,
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({
+      error: { code: 'INTERNAL_SERVER_ERROR', message: '보관함을 불러오는 중 오류가 발생했습니다.' },
+    });
+  }
+});
+
+// ─── POST /api/user/upload ─────────────────────────────────────────────────
+router.post('/upload', authenticate, uploadProfileImage.single('image'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        error: { code: 'UPLOAD_NO_FILE', message: '업로드할 이미지가 없습니다.' },
+      });
+    }
+
+    return res.json({ url: req.file.location });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({
+      error: { code: 'INTERNAL_SERVER_ERROR', message: '이미지 업로드 중 오류가 발생했습니다.' },
     });
   }
 });
