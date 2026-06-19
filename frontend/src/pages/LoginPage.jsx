@@ -31,7 +31,10 @@ const LoginPage = () => {
         password: password,
       });
       if (res.status === 200) {
-        console.log(res.data);
+        const { accessToken, refreshToken, user } = res.data;
+        localStorage.setItem('accessToken', accessToken);
+        localStorage.setItem('refreshToken', refreshToken);
+        localStorage.setItem('user', JSON.stringify(user));
         navigate('/');
       }
     } catch (error) {
@@ -88,7 +91,7 @@ const LoginPage = () => {
                 <form className="space-y-4">
                   <IconInput
                     icon={UserIcon}
-                    placeholder="Username"
+                    placeholder="Email"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                   />
